@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brillant Ram | PC Build Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#258cf4',
+                        accent: '#00f2ff',
+                        bgLight: '#eef2f6',
+                        bgDark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: all 0.4s ease;
+        }
+
+        /* Estilo para las tarjetas en Modo Claro */
+        .light .bento-card {
+            background: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 10px 10px 20px #d1d9e6, -10px -10px 20px #ffffff;
+            border-radius: 2rem;
+        }
+
+        /* Estilo para Modo Oscuro */
+        .dark .bento-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-radius: 2rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #258cf4 0%, #00f2ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #258cf4 0%, #1e70c1 100%);
+            box-shadow: 0 8px 15px rgba(37, 140, 244, 0.3);
+        }
+    </style>
+</head>
+
+<body class="bg-bgLight dark:bg-bgDark text-slate-900 dark:text-white min-h-screen transition-colors duration-500">
+
+    <header class="fixed top-0 left-0 right-0 z-40 p-6 flex justify-between items-center max-w-7xl mx-auto w-full">
+        <div class="flex items-center gap-3">
+            <div
+                class="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center font-extrabold text-white shadow-lg">
+                BR</div>
+            <span class="font-bold text-xl tracking-tight">BRILLANT RAM <span class="text-primary">/ PC
+                    BUILD</span></span>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <button onclick="toggleLanguage()"
+                class="bg-white/50 dark:bg-white/10 backdrop-blur-md px-4 py-2 rounded-xl text-xs font-bold shadow-sm"
+                id="lang-btn">ES</button>
+            <button onclick="toggleDarkMode()"
+                class="bg-white/50 dark:bg-white/10 backdrop-blur-md p-2 rounded-xl shadow-sm">
+                <span class="material-icons text-xl" id="theme-icon">light_mode</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-20 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+
+            <div
+                class="md:col-span-4 bento-card p-10 flex flex-col justify-center min-h-[450px] relative overflow-hidden group">
+                <h2 id="hero-sub" class="text-primary font-bold tracking-widest uppercase text-sm mb-6">Ingeniería de
+                    PCs Personalizadas</h2>
+                <h1 id="hero-title" class="text-6xl md:text-7xl font-extrabold leading-[1.1] mb-8">
+                    Impulsa tu <br /> <span class="gradient-text">Rendimiento</span>
+                </h1>
+                <p id="hero-desc" class="text-slate-500 dark:text-slate-400 max-w-md text-lg mb-10">
+                    Ensamblado experto y optimización de BIOS para gamers, creadores y profesionales de alto
+                    rendimiento.
+                </p>
+                <div>
+                    <button onclick="openModal()" id="btn-contact"
+                        class="btn-primary text-white px-10 py-4 rounded-2xl font-bold hover:scale-105 transition-transform active:scale-95">
+                        Cotizar Proyecto
+                    </button>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bento-card p-10 flex flex-col justify-between">
+                <h3 id="specs-title" class="text-slate-400 font-bold uppercase text-xs tracking-widest">Estándares de
+                    Calidad</h3>
+                <div class="space-y-12 mt-10">
+                    <div>
+                        <span class="text-5xl font-black text-primary">100%</span>
+                        <p id="spec-1" class="text-slate-400 text-xs font-bold uppercase mt-2">Estabilidad en Pruebas
+                        </p>
+                    </div>
+                    <div>
+                        <span class="text-5xl font-black text-accent">0%</span>
+                        <p id="spec-2" class="text-slate-400 text-xs font-bold uppercase mt-2">Garantía Cero Cuellos de
+                            Botella</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-3 bento-card p-8 group">
+                <div class="w-14 h-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mb-6">
+                    <span class="material-icons text-3xl">memory</span>
+                </div>
+                <h3 id="serv-1-title" class="text-2xl font-bold mb-4">Ensamblado Pro</h3>
+                <p id="serv-1-desc" class="text-slate-500 dark:text-slate-400 leading-relaxed">Gestión de cables
+                    profesional y montaje de hardware con componentes premium.</p>
+            </div>
+
+            <div class="md:col-span-3 bento-card p-8 group">
+                <div class="w-14 h-14 bg-accent/10 text-accent rounded-2xl flex items-center justify-center mb-6">
+                    <span class="material-icons text-3xl">speed</span>
+                </div>
+                <h3 id="serv-2-title" class="text-2xl font-bold mb-4">Optimización de OS</h3>
+                <p id="serv-2-desc" class="text-slate-500 dark:text-slate-400 leading-relaxed">Limpieza de Windows y
+                    configuración de XMP/EXPO para máxima estabilidad de FPS.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="contactModal"
+        class="fixed inset-0 z-50 hidden flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-md">
+        <div
+            class="bg-white dark:bg-slate-800 w-full max-w-lg rounded-[2.5rem] p-10 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-6">
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-900 dark:hover:text-white"><span
+                        class="material-icons">close</span></button>
+            </div>
+            <h2 id="modal-title" class="text-3xl font-black mb-8">Inicia tu Armado</h2>
+            <form id="contactForm" class="space-y-6">
+                <input type="text" name="nombre" id="input-name" placeholder="Nombre completo" required
+                    class="w-full bg-slate-100 dark:bg-slate-700/50 border-none rounded-2xl p-5 outline-none focus:ring-2 focus:ring-primary">
+                <input type="email" name="correo" id="input-email" placeholder="Correo electrónico" required
+                    class="w-full bg-slate-100 dark:bg-slate-700/50 border-none rounded-2xl p-5 outline-none focus:ring-2 focus:ring-primary">
+                <textarea name="asunto" id="input-subject" placeholder="¿Qué PC tienes en mente?" rows="4" required
+                    class="w-full bg-slate-100 dark:bg-slate-700/50 border-none rounded-2xl p-5 outline-none focus:ring-2 focus:ring-primary"></textarea>
+                <button type="submit" id="btn-send"
+                    class="w-full btn-primary text-white py-5 rounded-2xl font-bold text-lg hover:opacity-90 transition-all">Enviar
+                    Mensaje</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- TRADUCCIONES ---
+        const translations = {
+            es: {
+                heroSub: "Ingeniería de PCs Personalizadas",
+                heroTitle: "Impulsa tu <br/> <span class='gradient-text'>Rendimiento</span>",
+                heroDesc: "Ensamblado experto y optimización de BIOS para gamers, creadores y profesionales de alto rendimiento.",
+                btnContact: "Cotizar Proyecto",
+                specsTitle: "Estándares de Calidad",
+                spec1: "Estabilidad en Pruebas",
+                spec2: "Garantía Cero Cuellos de Botella",
+                serv1Title: "Ensamblado Pro",
+                serv1Desc: "Gestión de cables profesional y montaje de hardware con componentes premium.",
+                serv2Title: "Optimización de OS",
+                serv2Desc: "Limpieza de Windows y configuración de XMP/EXPO para máxima estabilidad de FPS.",
+                modalTitle: "Inicia tu Armado",
+                btnSend: "Enviar Mensaje",
+                langBtn: "ES"
+            },
+            en: {
+                heroSub: "High-End Custom PC Engineering",
+                heroTitle: "Powering Your <br/> <span class='gradient-text'>Performance</span>",
+                heroDesc: "Expert hardware assembly and BIOS optimization for elite gamers and professionals.",
+                btnContact: "Get a Quote",
+                specsTitle: "Quality Standards",
+                spec1: "Stress Test Stability",
+                spec2: "Zero Bottleneck Guarantee",
+                serv1Title: "Pro Assembly",
+                serv1Desc: "Professional cable management and mounting using premium hardware components.",
+                serv2Title: "OS & BIOS Tuning",
+                serv2Desc: "Windows debloating and XMP/EXPO setup for peak FPS stability.",
+                modalTitle: "Start Your Build",
+                btnSend: "Send Message",
+                langBtn: "EN"
+            }
+        };
+
+        let currentLang = 'es';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            const t = translations[currentLang];
+            Object.keys(t).forEach(id => {
+                const el = document.getElementById(id.replace(/([A-Z])/g, "-$1").toLowerCase());
+                if (el) id === 'heroTitle' ? el.innerHTML = t[id] : el.innerText = t[id];
+            });
+            document.getElementById('lang-btn').innerText = t.langBtn;
+        }
+
+        // --- MODO OSCURO ---
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            html.classList.toggle('light');
+            document.getElementById('theme-icon').innerText = html.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+        }
+
+        document.documentElement.classList.add('dark');
+
+        // --- MODAL ---
+        function openModal() { document.getElementById('contactModal').classList.remove('hidden'); }
+        function closeModal() { document.getElementById('contactModal').classList.add('hidden'); }
+
+        // --- CONSUMO DE API ---
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = Object.fromEntries(new FormData(e.target));
+
+
+            const API_URL = "https://diane-domesticable-eliz.ngrok-free.dev/enviar";
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    alert("¡Datos recibidos por el servidor!");
+                    closeModal();
+                } else {
+                    alert("El servidor respondió con error: " + response.status);
+                }
+            } catch (error) {
+                console.error("Error de conexión:", error);
+                alert("Error de red o CORS. La API no respondió.");
+            }
+        });
+    </script>
+</body>
+
+</html>
